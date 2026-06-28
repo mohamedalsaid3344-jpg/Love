@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هدية خاصة 💕</title>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tahoma', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0b0b1a, #1a0f1f);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 40px;
+            padding: 0;
+            max-width: 550px;
+            width: 100%;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 200, 255, 0.1);
+            border: 1px solid rgba(255, 180, 220, 0.15);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .navbar {
+            background: rgba(20, 10, 30, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 15px;
+            border-bottom: 1px solid rgba(255, 100, 150, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-brand {
+            color: #ffb3d9;
+            font-size: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .navbar-brand i {
+            color: #ff4d6d;
+            font-size: 24px;
+            animation: pulse 2s infinite;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .nav-link {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 200, 220, 0.08);
+            border-radius: 30px;
+            padding: 6px 14px;
+            color: #d9b3d9;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 100, 150, 0.15);
+            border-color: #ff69b4;
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .nav-link.active {
+            background: linear-gradient(145deg, #ff4d6d, #d62868);
+            border-color: #ff69b4;
+            color: #fff;
+            box-shadow: 0 4px 15px #ff4d6d44;
+        }
+
+        .nav-link i {
+            margin-left: 5px;
+            font-size: 12px;
+        }
+
+        .pages-wrapper {
+            padding: 20px 18px 30px;
+            max-height: 650px;
+            overflow-y: auto;
+        }
+
+        .pages-wrapper::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .pages-wrapper::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .pages-wrapper::-webkit-scrollbar-thumb {
+            background: #ff69b470;
+            border-radius: 10px;
+        }
+
+        .page {
+            display: none;
+            animation: fadeSlide 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #loginScreen {
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        #loginScreen h1 {
+            color: #ffb3d9;
+            font-size: 26px;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px #ff69b4;
+        }
+
+        .heart-icon {
+            color: #ff4d6d;
+            font-size: 50px;
+            margin-bottom: 15px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        #passwordInput {
+            width: 85%;
+            padding: 14px 20px;
+            border-radius: 60px;
+            border: none;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-size: 18px;
+            text-align: center;
+            outline: 2px solid rgba(255, 100, 150, 0.3);
+            transition: 0.3s;
+            margin-bottom: 15px;
+        }
+
+        #passwordInput:focus {
+            outline: 2px solid #ff69b4;
+            box-shadow: 0 0 25px #ff69b480;
+        }
+
+        #loginBtn {
+            background: linear-gradient(145deg, #ff4d6d, #d62868);
+            border: none;
+            padding: 14px 45px;
+            border-radius: 60px;
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            box-shadow: 0 8px 25px #ff4d6d55;
+        }
+
+        #loginBtn:hover {
+            transform: scale(1.04);
+            box-shadow: 0 0 40px #ff4d6d99;
+        }
+
+        #loginError {
+            color: #ffaaaa;
+            margin-top: 15px;
+            font-size: 14px;
+            display: none;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 28px;
+            padding: 22px 16px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 200, 220, 0.08);
+            backdrop-filter: blur(4px);
+            transition: 0.3s;
+        }
+
+        .card-title {
+            color: #ffb3d9;
+            font-size: 20px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px dashed rgba(255, 150, 200, 0.2);
+            padding-bottom: 10px;
+        }
+
+        .card-title i {
+            color: #ff69b4;
+        }
+
+        .message-box {
+            background: rgba(255, 220, 240, 0.05);
+            border-radius: 20px;
+            padding: 18px;
+            color: #f0e0f0;
+            font-size: 16px;
+            line-height: 1.8;
+            border-right: 4px solid #ff69b4;
+            margin: 10px 0;
+        }
+
+        .btn-romantic {
+            background: linear-gradient(145deg, #b34180, #d62868);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 60px;
+            color: #fff;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.25s;
+            margin: 6px 4px;
+            box-shadow: 0 4px 15px #d6286844;
+            display: inline-block;
+        }
+
+        .btn-romantic:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px #ff4d6d88;
+        }
+
+        .btn-outline-romantic {
+            background: transparent;
+            border: 2px solid #ff69b4;
+            padding: 10px 24px;
+            border-radius: 60px;
+            color: #ffb3d9;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .btn-outline-romantic:hover {
+            background: #ff69b420;
+            transform: scale(1.02);
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .heart-choice {
+            background: rgba(255, 80, 120, 0.1);
+            border: 2px solid rgba(255, 100, 150, 0.25);
+            border-radius: 30px;
+            padding: 18px 5px;
+            text-align: center;
+            font-size: 32px;
+            cursor: pointer;
+            transition: 0.25s;
+            color: #ff8aae;
+        }
+
+        .heart-choice:hover {
+            background: rgba(255, 80, 120, 0.25);
+            transform: scale(1.04);
+            border-color: #ff69b4;
+        }
+
+        .gift-box {
+            background: #1e1225;
+            border-radius: 30px;
+            padding: 25px 15px;
+            text-align: center;
+            border: 2px dashed #ff69b470;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .gift-box:hover {
+            background: #2a1a33;
+            border-color: #ff69b4;
+        }
+
+        .gift-box i {
+            font-size: 60px;
+            color: #ffb3d9;
+            transition: 0.4s;
+        }
+
+        .gift-box.open i {
+            transform: rotate(10deg) scale(1.1);
+            color: #ffd700;
+        }
+
+        .gift-content {
+            margin-top: 20px;
+            display: none;
+            animation: fadeSlide 0.6s ease;
+        }
+
+        .gift-content.show {
+            display: block;
+        }
+
+        .counter-box {
+            direction: ltr;
+            text-align: center;
+            font-size: 28px;
+            font-weight: bold;
+            color: #ffb3d9;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 60px;
+            padding: 15px 10px;
+            border: 1px solid #ff69b430;
+            letter-spacing: 2px;
+        }
+
+        .counter-box span {
+            color: #ff85b3;
+            font-size: 32px;
+        }
+
+        .stars-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+            margin: 12px 0;
+        }
+
+        .star-item {
+            background: rgba(255, 215, 0, 0.08);
+            border-radius: 30px;
+            padding: 12px 5px;
+            text-align: center;
+            color: #f5c542;
+            font-size: 28px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid #f5c54230;
+        }
+
+        .star-item:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: scale(1.08);
+        }
+
+        .vault {
+            background: #1a1a2e;
+            border-radius: 30px;
+            padding: 20px;
+            text-align: center;
+            border: 2px solid #b8860b70;
+        }
+
+        .vault input {
+            width: 80%;
+            padding: 12px;
+            border-radius: 60px;
+            border: 1px solid #b8860b;
+            background: #0f0f1a;
+            color: #fff;
+            text-align: center;
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .vault-secret {
+            margin-top: 15px;
+            padding: 20px;
+            background: #2a1a0e;
+            border-radius: 20px;
+            color: #f5e0b0;
+            display: none;
+            border: 1px solid #d4a040;
+        }
+
+        .vault-secret.show {
+            display: block;
+            animation: fadeSlide 0.5s;
+        }
+
+        .btn-no {
+            background: #b34180;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 60px;
+            color: #fff;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.1s;
+            display: inline-block;
+        }
+
+        .btn-no:hover {
+            background: #d62868;
+        }
+
+        .fireworks-container {
+            margin: 15px 0;
+            font-size: 42px;
+            letter-spacing: 12px;
+            animation: sparkle 1.2s infinite alternate;
+        }
+
+        @keyframes sparkle {
+            0% { text-shadow: 0 0 10px #ff69b4, 0 0 20px #ff69b4; }
+            100% { text-shadow: 0 0 30px #ffd700, 0 0 60px #ff69b4; }
+        }
+
+        .hidden-message {
+            background: #0a0a0a;
+            border-radius: 20px;
+            padding: 25px;
+            color: #f0e0f0;
+            font-size: 18px;
+            line-height: 2;
+            border: 1px solid #ff69b440;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .typewriter {
+            overflow: hidden;
+            border-left: 3px solid #ff69b4;
+            animation: blink-caret 0.8s step-end infinite;
+        }
+
+        @keyframes blink-caret {
+            from, to { border-color: transparent; }
+            50% { border-color: #ff69b4; }
+        }
+
+        .marriage-question {
+            text-align: center;
+            font-size: 22px;
+            color: #ffb3d9;
+        }
+
+        .btn-yes {
+            background: #28a745;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 60px;
+            color: #fff;
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+            margin: 8px;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.06);
+            box-shadow: 0 0 40px #28a74577;
+        }
+
+        .dont-press {
+            background: #4a1a2a;
+            border: 2px solid #ff4d6d;
+            padding: 14px 30px;
+            border-radius: 60px;
+            color: #ffb3d9;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.1s;
+            display: inline-block;
+            position: relative;
+        }
+
+        .dont-press:hover {
+            background: #6a2a3a;
+        }
+
+        .text-center { text-align: center; }
+        .mt-10 { margin-top: 10px; }
+        .mt-20 { margin-top: 20px; }
+        .mb-10 { margin-bottom: 10px; }
+        .mb-20 { margin-bottom: 20px; }
+        .flex-center { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+
+        .video-wrapper {
+            border-radius: 24px;
+            overflow: hidden;
+            margin: 15px 0;
+            background: #000;
+        }
+
+        .video-wrapper iframe {
+            width: 100%;
+            height: 200px;
+            border: none;
+        }
+
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .photo-placeholder {
+            background: linear-gradient(145deg, #2a1a33, #1a0f1f);
+            border-radius: 16px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff69b470;
+            font-size: 28px;
+            border: 1px solid #ff69b420;
+        }
+
+        .footer-heart {
+            text-align: center;
+            color: #ff69b460;
+            margin-top: 25px;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .footer-heart i {
+            color: #ff4d6d;
+        }
+
+        @media (max-width: 480px) {
+            .navbar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+            .nav-links {
+                justify-content: center;
+            }
+            .nav-link {
+                font-size: 11px;
+                padding: 5px 10px;
+            }
+            .pages-wrapper {
+                padding: 15px 12px 20px;
+                max-height: 500px;
+            }
+            .grid-3 {
+                gap: 8px;
+            }
+            .stars-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+            .container {
+                border-radius: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- ===== شريط التنقل ===== -->
+    <div class="navbar" id="mainNavbar" style="display:none;">
+        <div class="navbar-brand">
+            <i class="fas fa-heart"></i>
+            <span>هديتي ليكِ</span>
+        </div>
+        <div class="nav-links">
+            <span class="nav-link active" data-page="pageHome"><i class="fas fa-home"></i> الرئيسية</span>
+            <span class="nav-link" data-page="pageGame"><i class="fas fa-gamepad"></i> لعبة</span>
+            <span class="nav-link" data-page="pageGift"><i class="fas fa-gift"></i> هدية</span>
+            <span class="nav-link" data-page="pageJourney"><i class="fas fa-route"></i> رحلة</span>
+            <span class="nav-link" data-page="pageStars"><i class="fas fa-star"></i> نجوم</span>
+            <span class="nav-link" data-page="pageVault"><i class="fas fa-vault"></i> خزنة</span>
+            <span class="nav-link" data-page="pageMarriage"><i class="fas fa-ring"></i> جواز</span>
+        </div>
+    </div>
+
+    <!-- ===== محتوى الصفحات ===== -->
+    <div class="pages-wrapper" id="pagesWrapper">
+
+        <!-- ===== شاشة الدخول ===== -->
+        <div id="loginScreen" class="page active">
+            <div class="heart-icon"><i class="fas fa-heart"></i></div>
+            <h1>✨ اكتبي الكلمة السرية ✨</h1>
+            <p style="color:#d9b3d9; font-size:14px; margin-bottom:25px;">كلمة بيننا .. أنتِ بس اللي تعرفيها</p>
+            <input type="text" id="passwordInput" placeholder="اكتبي السر هنا .." autocomplete="off">
+            <br>
+            <button id="loginBtn">ادخلي ♥</button>
+            <div id="loginError">❌ مش دي الكلمة يا حبيبتي .. حاولي تاني</div>
+        </div>
+
+        <!-- ===== الصفحة 1: الرئيسية ===== -->
+        <div id="pageHome" class="page">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-envelope-open-text"></i> رسالة مني ليكِ</div>
+                <div class="message-box">
+                    <p>💌 <strong>ألف ألف مبروك يا حبيبتي .. وعقبال التخرج يا رب</strong></p>
+                    <p style="font-size:14px; opacity:0.7; margin-top:8px;">📅 من أول يوم عرفنا بعض: <span id="dayCounterDisplay">0</span> يوم</p>
+                </div>
+
+                <div class="photo-grid">
+                    <div class="photo-placeholder"><i class="fas fa-image"></i></div>
+                    <div class="photo-placeholder"><i class="fas fa-image"></i></div>
+                    <div class="photo-placeholder"><i class="fas fa-image"></i></div>
+                </div>
+
+                <div class="video-wrapper">
+                    <iframe src="https://www.youtube.com/embed/yOx2JBeOzkk" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                </div>
+
+                <div class="counter-box">
+                    <i class="fas fa-clock" style="font-size:22px; margin-left:8px;"></i>
+                    <span id="counterDays">0</span> يوم من أول نظرة
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><i class="fas fa-question-circle"></i> سؤال سري</div>
+                <p style="color:#d9b3d9;">مين أكتر شخص بيحبك؟</p>
+                <input type="text" id="loveAnswer" placeholder="اكتبي الاسم .." style="width:80%; padding:12px; border-radius:60px; border:1px solid #ff69b460; background:rgba(255,255,255,0.05); color:#fff; text-align:center; margin:8px 0;">
+                <br>
+                <button class="btn-romantic" id="checkLoveAnswer">إجابة</button>
+                <div id="loveResult" style="margin-top:12px; font-size:18px; color:#ffb3d9;"></div>
+            </div>
+
+            <div class="footer-heart">
+                <i class="fas fa-heart"></i> مصمم خصيصًا لأغلى إنسانة <i class="fas fa-heart"></i>
+            </div>
+        </div>
+
+        <!-- ===== الصفحة 2: لعبة ===== -->
+        <div id="pageGame" class="page">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-gamepad"></i> اختاري القلب الصح</div>
+                <div class="grid-3" id="heartGame">
+                    <div class="heart-choice" data-correct="false">❤️</div>
+                    <div class="heart-choice" data-correct="true">❤️</div>
+                    <div class="heart-choice" data-correct="false">❤️</div>
+                </div>
+                <div id="heartResult" style="text-align:center; font-size:18px; color:#ffb3d9; min-height:30px;"></div>
+            </div>
+
+            <div class="card">
+                <div class="card-title"><i class="fas fa-hand-pointer"></i> زر ممنوع</div>
+                <div class="text-center">
+                    <button class="dont-press" id="dontPressBtn">🚫 ماتدوسيش</button>
+                    <div id="dontPressResult" style="margin-top:15px; color:#ffb3d9; font-size:17px; min-height:40px;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== الصفحة 3: هدية ===== -->
+        <div id="pageGift" class="page">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-gift"></i> صندوق الهدايا</div>
+                <div class="gift-box" id="giftBox">
+                    <i class="fas fa-gift" id="giftIcon"></i>
+                    <p style="color:#ffb3d9; margin-top:8px;">اضغطي لفتح الهدية</p>
+                </div>
+                <div class="gift-content" id="giftContent">
+                    <div class="message-box">
+                        <p>🌹 <strong>رسالة خاصة:</strong> أنتِ أجمل هدية في حياتي</p>
+                        <div style="font-size:36px; text-align:center; margin:8px 0;">🌷🌸🌺</div>
+                        <div class="photo-grid">
+                            <div class="photo-placeholder"><i class="fas fa-camera"></i></div>
+                            <div class="photo-placeholder"><i class="fas fa-camera"></i></div>
+                            <div class="photo-placeholder"><i class="fas fa-video"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== الصفحة 4: رحلة ===== -->
+        <div id="pageJourney" class="page">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-route"></i> رحلة حبنا</div>
+                <div id="journeyStage" style="background:rgba(255,255,255,0.03); border-radius:20px; padding:18px; min-height:80px; color:#f0e0f0; text-align:center; font-size:18px;">
+                    اليوم الأول .. أول مرة شوفتك في الجامعة
+                </div>
+                <div class="flex-center mt-10">
+                    <button class="btn-outline-romantic" id="journeyNext">👉 Next</button>
+                    <button class="btn-outline-romantic" id="journeyReset">🔄 من الأول</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== الصفحة 5: نجوم ===== -->
+        <div id="pageStars" class="page">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-star"></i> نجوم الذكريات</div>
+                <div class="stars-grid" id="starsGrid">
+                    <div class="star-item" data-memory="أول ضحكة">⭐</div>
+                    <div class="star-item" data-memory="أول مكالمة">⭐</div>
+                    <div class="star-item" data-memory="أول صورة">⭐</div>
+                    <div class="star-item" data-memory="يوم الجامعة">⭐</div>
+                    <div class="star-item" data-memory="غيبوبتي 😂♥️">⭐</div>
+                </div>
+                <div id="starMemory" style="color:#f0e0f0; text-align:center; min-height:40px; margin-top:8px; font-size:16px; background:rgba(255,255,255,0.03); border-radius:16px; padding:12px;">
+                    اضغطي على نجمة
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== الصفحة 6: خزنة ===== -->
+        <div id="pageVault" class="page">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-vault"></i> الخزنة</div>
+                <div class="vault">
+                    <p style="color:#d9b3d9;">🔐 ادخلي الرقم السري</p>
+                    <input type="password" id="vaultInput" placeholder="تاريخ الميلاد">
+                    <br>
+                    <button class="btn-romantic" id="vaultBtn">فتح</button>
+                    <div class="vault-secret" id="vaultSecret">
+                        <p style="font-size:20px;">💎 أغلى حاجة عندي كانت مستخبية هنا</p>
+                        <p style="color:#ffb3d9;">أنتِ ❤️</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===== الصفحة 7: جواز ===== -->
+        <div id="pageMarriage" class="page">
+            <div class="card">
+                <div class="card-title"><i class="fas fa-ring"></i> سؤال كبير</div>
+                <div class="marriage-question">
+                    <p style="font-size:26px;">💍 هل تتجوزيني يومًا ما؟</p>
+                    <div class="flex-center mt-10">
+                        <button class="btn-yes" id="marriageYes">نعم 💖</button>
+                        <button class="btn-no" id="marriageNo">لا 😅</button>
+                    </div>
+                    <div id="marriageResult" class="mt-20" style="min-height:60px;"></div>
+                </div>
+            </div>
+
+            <!-- ===== رسالة فيلم (نقلناها هنا) ===== -->
+            <div class="card">
+                <div class="card-title"><i class="fas fa-film"></i> رسالة فيلم</div>
+                <div id="futureMessage" class="hidden-message typewriter" style="font-size:17px;">
+                    اضغطي على الزر لتبدأ الرسالة
+                </div>
+                <div class="flex-center mt-10">
+                    <button class="btn-romantic" id="startFutureMsg">▶️ شغلي الرسالة</button>
+                </div>
+            </div>
+        </div>
+
+    </div><!-- نهاية pages-wrapper -->
+</div><!-- نهاية container -->
+
+
+<script>
+    (function() {
+        // ---------- البيانات ----------
+        // ✅ كلمة السر الجديدة
+        const SECRET_PASSWORD = "2007/12/6";
+        const FIRST_DAY = new Date(2026, 3, 19);
+
+        const journeyPhrases = [
+            "اليوم الأول .. أول مرة شوفتك في الجامعة",
+            "أول ضحكة .. ضحكتِ ودنيا كلها اتهدت",
+            "أول مكالمة .. صوتك كان أجمل موسيقى",
+            "أول صورة .. كنتِ أجمل من القمر",
+            "💖 ودي مجرد البداية .. باقي العمر معاكِ"
+        ];
+        let journeyIndex = 0;
+
+        const futureText = "لو وصلتي لحد هنا … فاعرفي إنك أغلى حد عندي. بحبك ♥";
+
+        const starMemories = {
+            "أول ضحكة": "😂 أول ضحكة منك كانت أجمل صوت في الدنيا",
+            "أول مكالمة": "📞 أول مكالمة بيننا حسيت إن الزمن وقف",
+            "أول صورة": "📸 أول صورة ليكِ لسه مخبيها في قلبي",
+            "يوم الجامعة": "🎓 أول يوم شوفتك فيه كان أحلى يوم في حياتي",
+            "غيبوبتي 😂♥️": "😂♥️ غيبوبتي .. انتِ السبب في سعادتي"
+        };
+
+        // ---------- عناصر DOM ----------
+        const loginScreen = document.getElementById('loginScreen');
+        const navbar = document.getElementById('mainNavbar');
+        const passwordInput = document.getElementById('passwordInput');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginError = document.getElementById('loginError');
+
+        const counterDaysSpan = document.getElementById('counterDays');
+        const dayCounterDisplay = document.getElementById('dayCounterDisplay');
+
+        const heartChoices = document.querySelectorAll('.heart-choice');
+        const heartResult = document.getElementById('heartResult');
+
+        const giftBox = document.getElementById('giftBox');
+        const giftContent = document.getElementById('giftContent');
+
+        const loveAnswerInput = document.getElementById('loveAnswer');
+        const checkLoveBtn = document.getElementById('checkLoveAnswer');
+        const loveResult = document.getElementById('loveResult');
+
+        const journeyStage = document.getElementById('journeyStage');
+        const journeyNext = document.getElementById('journeyNext');
+        const journeyReset = document.getElementById('journeyReset');
+
+        const futureMsgDiv = document.getElementById('futureMessage');
+        const startFutureBtn = document.getElementById('startFutureMsg');
+
+        const starItems = document.querySelectorAll('.star-item');
+        const starMemoryDiv = document.getElementById('starMemory');
+
+        const vaultInput = document.getElementById('vaultInput');
+        const vaultBtn = document.getElementById('vaultBtn');
+        const vaultSecret = document.getElementById('vaultSecret');
+
+        const dontPressBtn = document.getElementById('dontPressBtn');
+        const dontPressResult = document.getElementById('dontPressResult');
+
+        const marriageYes = document.getElementById('marriageYes');
+        const marriageNo = document.getElementById('marriageNo');
+        const marriageResult = document.getElementById('marriageResult');
+
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+
+        // ---------- تحديث العداد ----------
+        function updateCounter() {
+            const now = new Date();
+            const diff = Math.floor((now - FIRST_DAY) / (1000 * 60 * 60 * 24));
+            const days = diff >= 0 ? diff : 0;
+            counterDaysSpan.textContent = days;
+            if (dayCounterDisplay) dayCounterDisplay.textContent = days;
+        }
+        updateCounter();
+
+        // ---------- التنقل بين الصفحات ----------
+        function showPage(pageId) {
+            pages.forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(pageId);
+            if (target) target.classList.add('active');
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === pageId) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                const pageId = this.dataset.page;
+                if (pageId) showPage(pageId);
+            });
+        });
+
+        // ---------- تسجيل الدخول (كلمة سر جديدة) ----------
+        function handleLogin() {
+            const input = passwordInput.value.trim();
+            // ✅ الكلمة السرية الجديدة 2007/12/6
+            const validPasswords = ['2007/12/6', '2007-12-6', '6/12/2007', '6-12-2007', '2007/12/06'];
+            if (validPasswords.includes(input) || input === '2007/12/6') {
+                loginScreen.style.display = 'none';
+                navbar.style.display = 'flex';
+                showPage('pageHome');
+                loginError.style.display = 'none';
+            } else {
+                loginError.style.display = 'block';
+                passwordInput.value = '';
+                passwordInput.focus();
+            }
+        }
+
+        loginBtn.addEventListener('click', handleLogin);
+        passwordInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') handleLogin();
+        });
+
+        // ---------- لعبة القلوب ----------
+        heartChoices.forEach(heart => {
+            heart.addEventListener('click', function() {
+                const correct = this.dataset.correct === 'true';
+                if (correct) {
+                    heartResult.innerHTML = '🎉 مبروك … كسبتي قلبي من زمان. ❤️';
+                    heartResult.style.color = '#ffb3d9';
+                    this.style.background = '#ff69b460';
+                    this.style.transform = 'scale(1.1)';
+                } else {
+                    heartResult.innerHTML = '💔 حاولي تاني .. اختاري القلب التاني';
+                    heartResult.style.color = '#ffaaaa';
+                }
+            });
+        });
+
+        // ---------- صندوق الهدايا ----------
+        let giftOpened = false;
+        giftBox.addEventListener('click', function() {
+            if (!giftOpened) {
+                giftOpened = true;
+                this.classList.add('open');
+                giftContent.classList.add('show');
+                this.querySelector('p').textContent = '🎁 فتحتي الهدية!';
+            } else {
+                giftContent.classList.toggle('show');
+            }
+        });
+
+        // ---------- سؤال الحب (الإجابة الصحيحة: محمد) ----------
+        checkLoveBtn.addEventListener('click', function() {
+            const answer = loveAnswerInput.value.trim();
+            // ✅ الإجابة الصحيحة بقى "محمد"
+            if (answer === 'محمد' || answer === 'mohamed' || answer === 'Mohamed') {
+                loveResult.innerHTML = '❤️❤️❤️ صح .. محمد هو أكتر شخص بيحبك ❤️❤️❤️';
+                loveResult.style.color = '#ffb3d9';
+                loveResult.innerHTML += ' <span style="font-size:40px; display:block;">💖💕💗💖💕</span>';
+            } else {
+                loveResult.innerHTML = '❌ إجابة غلط .. فكري تاني يا حبيبتي';
+                loveResult.style.color = '#ffaaaa';
+            }
+        });
+
+        // ---------- رحلة ----------
+        function updateJourney() {
+            journeyStage.textContent = journeyPhrases[journeyIndex];
+        }
+        journeyNext.addEventListener('click', function() {
+            if (journeyIndex < journeyPhrases.length - 1) {
+                journeyIndex++;
+                updateJourney();
+            } else {
+                journeyIndex = 0;
+                updateJourney();
+            }
+        });
+        journeyReset.addEventListener('click', function() {
+            journeyIndex = 0;
+            updateJourney();
+        });
+
+        // ---------- رسالة فيلم (نفس الكود) ----------
+        let futureInterval = null;
+        let futureIndex = 0;
+        let isFutureRunning = false;
+
+        function startFutureMessage() {
+            if (isFutureRunning) {
+                clearInterval(futureInterval);
+                isFutureRunning = false;
+                futureIndex = 0;
+                futureMsgDiv.textContent = '';
+                startFutureBtn.textContent = '▶️ شغلي الرسالة';
+                return;
+            }
+
+            futureMsgDiv.textContent = '';
+            futureIndex = 0;
+            isFutureRunning = true;
+            startFutureBtn.textContent = '⏹️ إيقاف';
+
+            futureInterval = setInterval(() => {
+                if (futureIndex < futureText.length) {
+                    futureMsgDiv.textContent += futureText.charAt(futureIndex);
+                    futureIndex++;
+                } else {
+                    clearInterval(futureInterval);
+                    isFutureRunning = false;
+                    startFutureBtn.textContent = '🔄 إعادة';
+                    futureMsgDiv.style.borderLeft = 'none';
+                }
+            }, 80);
+        }
+
+        startFutureBtn.addEventListener('click', startFutureMessage);
+
+        // ---------- نجوم ----------
+        starItems.forEach(star => {
+            star.addEventListener('click', function() {
+                const memoryKey = this.dataset.memory;
+                if (memoryKey && starMemories[memoryKey]) {
+                    starMemoryDiv.innerHTML = `✨ ${starMemories[memoryKey]}`;
+                    this.style.background = '#f5c54240';
+                    this.style.transform = 'scale(1.15)';
+                    setTimeout(() => {
+                        this.style.transform = 'scale(1)';
+                    }, 300);
+                } else {
+                    starMemoryDiv.textContent = '⭐ ذكرى خاصة بيننا';
+                }
+            });
+        });
+
+        // ---------- خزنة ----------
+        vaultBtn.addEventListener('click', function() {
+            const code = vaultInput.value.trim();
+            const validCodes = ['2007/12/6', '2007-12-6', '6/12/2007', '6-12-2007', '2007/12/06'];
+            if (validCodes.includes(code) || code === '2007/12/6') {
+                vaultSecret.classList.add('show');
+                vaultSecret.innerHTML = '<p style="font-size:22px;">💎 أغلى حاجة عندي كانت مستخبية هنا</p><p style="color:#ffb3d9; font-size:28px;">أنتِ ❤️</p>';
+            } else {
+                vaultSecret.classList.remove('show');
+                vaultSecret.innerHTML = '❌ رقم سري غلط .. حاولي تاني';
+                vaultSecret.style.display = 'block';
+                setTimeout(() => {
+                    vaultSecret.style.display = 'none';
+                }, 2000);
+            }
+        });
+
+        // ---------- زر ماتدوسيش ----------
+        let pressCount = 0;
+        const funnyMessages = [
+            '😂 قولتلك ماتدوسيش',
+            '😅 انتي مش بتسمعي الكلام',
+            '🤣 تاني؟ طب خلاص',
+            '😘 بحبك يا غبية',
+            '💕 بس كده بقى .. أنتِ تستاهلي كل حب'
+        ];
+
+        dontPressBtn.addEventListener('click', function() {
+            pressCount++;
+            if (pressCount <= 5) {
+                dontPressResult.textContent = funnyMessages[pressCount - 1] || '😅 كفاية بقى';
+                const maxX = window.innerWidth - 200;
+                const maxY = window.innerHeight - 100;
+                const x = Math.random() * maxX;
+                const y = Math.random() * maxY;
+                this.style.position = 'fixed';
+                this.style.left = x + 'px';
+                this.style.top = y + 'px';
+                this.style.zIndex = 9999;
+            } else {
+                dontPressResult.innerHTML = '💖💖💖 أنتِ أغلى حاجة في حياتي 💖💖💖';
+                dontPressResult.style.fontSize = '28px';
+                dontPressResult.style.color = '#ffb3d9';
+                this.style.display = 'none';
+                const fireworksDiv = document.createElement('div');
+                fireworksDiv.className = 'fireworks-container';
+                fireworksDiv.textContent = '🎆🎇✨💖🎆🎇✨💖';
+                dontPressResult.parentNode.appendChild(fireworksDiv);
+            }
+        });
+
+        // ---------- سؤال الجواز ----------
+        marriageYes.addEventListener('click', function() {
+            marriageResult.innerHTML = `
+                <div class="fireworks-container">🎆🎇✨💖🎉💕🎆🎇✨</div>
+                <p style="font-size:28px; color:#ffb3d9;">أنا موافق!! 💍❤️</p>
+                <p style="color:#f0e0f0;">يا رب دايماً مع بعض 🤲</p>
+                <div style="font-size:44px; letter-spacing:8px;">💖💕💗💖💕💗</div>
+            `;
+        });
+
+        marriageNo.addEventListener('click', function() {
+            const maxX = window.innerWidth - 120;
+            const maxY = window.innerHeight - 80;
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+            this.style.position = 'fixed';
+            this.style.left = x + 'px';
+            this.style.top = y + 'px';
+            this.style.zIndex = 9999;
+            this.textContent = '😅 مش هتقدريني';
+            setTimeout(() => {
+                this.textContent = 'يلا أنا موافق 😂';
+                this.style.position = 'relative';
+                this.style.left = 'auto';
+                this.style.top = 'auto';
+                marriageResult.innerHTML = '💖 أخيراً وافقتِ! ♥';
+            }, 5000);
+        });
+
+        console.log('✅ تم التحديث: كلمة السر 2007/12/6، رسالة الفيلم في الجواز، الإجابة محمد');
+    })();
+</script>
+
+</body>
+</html>
